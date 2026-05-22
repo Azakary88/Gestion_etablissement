@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 mb-1">Tableau de bord</h1>
+    <p class="text-muted mb-0">Annee active : {{ annee|default:"non definie" }}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'eleve_create' %}">Nouvelle inscription</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="stat"><span>Eleves actifs</span><strong>{{ total_eleves }}</strong></div></div>
+  <div class="col-md-3"><div class="stat"><span>Classes</span><strong>{{ total_classes }}</strong></div></div>
+  <div class="col-md-3"><div class="stat"><span>Enseignants</span><strong>{{ total_enseignants }}</strong></div></div>
+  <div class="col-md-3"><div class="stat"><span>Paiements</span><strong>{{ paiements }} FCFA</strong></div></div>
+</div>
+<div class="panel">
+  <h2 class="h5 mb-3">Absences recentes</h2>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Eleve</th><th>Date</th><th>Motif</th><th>Statut</th></tr></thead>
+      <tbody>
+      {% for absence in absences_recentes %}
+        <tr><td>{{ absence.eleve }}</td><td>{{ absence.date }}</td><td>{{ absence.motif|default:"-" }}</td><td>{% if absence.justifiee %}Justifiee{% else %}Non justifiee{% endif %}</td></tr>
+      {% empty %}
+        <tr><td colspan="4" class="text-muted">Aucune absence enregistree.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

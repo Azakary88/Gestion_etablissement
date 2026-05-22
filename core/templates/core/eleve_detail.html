@@ -1,0 +1,43 @@
+{% extends "core/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">{{ object.prenom }} {{ object.nom }}</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{% url 'certificat_pdf' object.pk %}">Certificat</a>
+    <a class="btn btn-primary" href="{% url 'eleve_update' object.pk %}">Modifier</a>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="panel">
+      {% if object.photo %}<img class="student-photo" src="{{ object.photo.url }}" alt="Photo de l'eleve">{% endif %}
+      <dl class="mb-0">
+        <dt>Matricule</dt><dd>{{ object.matricule }}</dd>
+        <dt>Classe</dt><dd>{{ object.classe }}</dd>
+        <dt>Naissance</dt><dd>{{ object.date_naissance }} a {{ object.lieu_naissance }}</dd>
+        <dt>Parent</dt><dd>{{ object.nom_parent }} - {{ object.telephone_parent }}</dd>
+        <dt>Adresse</dt><dd>{{ object.adresse|default:"-" }}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="panel mb-3">
+      <h2 class="h5">Situation financiere</h2>
+      <p class="mb-0">Total paye{% if annee %} pour {{ annee }}{% endif %} : <strong>{{ total_paye }} FCFA</strong></p>
+    </div>
+    <div class="panel">
+      <h2 class="h5">Notes recentes</h2>
+      <table class="table">
+        <thead><tr><th>Matiere</th><th>Trimestre</th><th>Note</th><th>Appreciation</th></tr></thead>
+        <tbody>
+        {% for note in object.notes.all|slice:":8" %}
+          <tr><td>{{ note.matiere }}</td><td>{{ note.get_trimestre_display }}</td><td>{{ note.note }}/20</td><td>{{ note.appreciation|default:"-" }}</td></tr>
+        {% empty %}
+          <tr><td colspan="4" class="text-muted">Aucune note saisie.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

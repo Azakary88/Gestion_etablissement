@@ -1,0 +1,33 @@
+{% extends "core/base.html" %}
+{% load core_extras %}
+{% block content %}
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">{{ title }}</h1>
+  <a class="btn btn-primary" href="{% url create_url_name %}">Ajouter</a>
+</div>
+{% if title == "Eleves" %}
+<form class="mb-3" method="get">
+  <input class="form-control" name="q" value="{{ request.GET.q }}" placeholder="Rechercher par matricule, nom ou prenom">
+</form>
+{% endif %}
+<div class="panel table-responsive">
+  <table class="table table-hover align-middle">
+    <thead><tr>{% for column in columns %}<th>{{ column|capfirst }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+    {% for object in object_list %}
+      <tr>
+        {% for column in columns %}<td>{{ object|attr:column }}</td>{% endfor %}
+        <td class="text-end">
+          {% if title == "Eleves" %}<a class="btn btn-sm btn-outline-primary" href="{% url 'eleve_detail' object.pk %}">Fiche</a>{% endif %}
+          {% if title == "Paiements" %}<a class="btn btn-sm btn-outline-primary" href="{% url 'recu_pdf' object.pk %}">Recu</a>{% endif %}
+          <a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}{{ object.pk }}/modifier/">Modifier</a>
+          <a class="btn btn-sm btn-outline-danger" href="{{ request.path }}{{ object.pk }}/supprimer/">Supprimer</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="{{ columns|length|add:1 }}" class="text-muted">Aucun enregistrement.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

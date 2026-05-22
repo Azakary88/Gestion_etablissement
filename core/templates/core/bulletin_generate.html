@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h1 class="h3 mb-3">Generation des bulletins</h1>
+<form class="panel row g-3 align-items-end mb-4" method="post">
+  {% csrf_token %}
+  <div class="col-md-4"><label class="form-label">Classe</label><select class="form-select" name="classe">{% for classe in classes %}<option value="{{ classe.pk }}">{{ classe }}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><label class="form-label">Annee scolaire</label><select class="form-select" name="annee_scolaire">{% for annee in annees %}<option value="{{ annee.pk }}">{{ annee }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label">Trimestre</label><select class="form-select" name="trimestre">{% for value,label in trimestres %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Generer</button></div>
+</form>
+{% if bulletins %}
+<div class="panel table-responsive">
+  <table class="table">
+    <thead><tr><th>Eleve</th><th>Moyenne</th><th>Rang</th><th>Observation</th><th></th></tr></thead>
+    <tbody>{% for bulletin in bulletins %}<tr><td>{{ bulletin.eleve }}</td><td>{{ bulletin.moyenne }}/20</td><td>{{ bulletin.rang }}</td><td>{{ bulletin.observation }}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'bulletin_pdf' bulletin.pk %}">PDF</a></td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

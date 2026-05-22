@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gestion scolaire{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="{% url 'dashboard' %}">Gestion scolaire</a>
+    <div class="navbar-collapse" id="nav">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" href="{% url 'eleve_list' %}">Eleves</a>
+        <a class="nav-link" href="{% url 'classe_list' %}">Classes</a>
+        <a class="nav-link" href="{% url 'enseignant_list' %}">Enseignants</a>
+        <a class="nav-link" href="{% url 'note_list' %}">Notes</a>
+        <a class="nav-link" href="{% url 'paiement_list' %}">Paiements</a>
+        <a class="nav-link" href="{% url 'absence_list' %}">Absences</a>
+        <a class="nav-link" href="{% url 'bulletin_generate' %}">Bulletins</a>
+      </div>
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm">Deconnexion</button></form>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<main class="container-fluid px-4 py-4">
+  {% for message in messages %}<div class="alert alert-success">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
